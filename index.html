@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11151c"><title>Pokémon Gacha · Mobile Demo</title>
+<style>
+:root{--bg:#11151c;--panel:#1b2029;--panel2:#151a22;--line:#292f3a;--muted:#89919e;--gold:#ffca25;--green:#1fc69a;--text:#e8ebf0}
+*{box-sizing:border-box}html,body{margin:0;background:#0c1016;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100vh}.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);position:relative;padding-bottom:76px;overflow:hidden}.top{height:58px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;background:rgba(17,21,28,.96);z-index:5;font-weight:700;letter-spacing:.5px}.top .back{position:absolute;left:17px;color:#d9dde5;font-size:22px}.tools{position:absolute;right:14px;display:flex;gap:13px;color:#c6cbd4;font-size:16px}.tools span{cursor:pointer}.subhead{padding:8px 15px 14px;display:flex;align-items:center;justify-content:space-between;color:#9ba3af;font-size:12px}.packtabs{display:flex;gap:8px;padding:4px 14px 0;overflow:auto;scrollbar-width:none}.packtab{flex:1;min-width:74px;background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 7px;color:#8d95a2;text-align:left;font-size:12px;cursor:pointer}.packtab.active{background:#202631;border-color:#343b48;color:#f4d36c}.packtab b{display:block;font-size:13px;color:#dce0e7}.packhero{height:280px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 60%,#303b4a 0,#1a2029 40%,#11151c 74%);overflow:hidden}.packhero img{width:78%;height:90%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 16px 24px #0009);animation:float 3s ease-in-out infinite}.packhero:after{content:"";position:absolute;inset:auto 0 0;height:50px;background:linear-gradient(transparent,var(--bg))}@keyframes float{50%{transform:translateY(-7px)}}.buybox{padding:0 14px 12px}.walletline{display:flex;gap:8px;align-items:center;margin-bottom:9px}.balance{flex:1;background:#202631;border:1px solid #55461d;border-radius:9px;padding:10px;color:#f7d56c;font-weight:700;font-size:14px}.plus{color:var(--gold);font-size:18px;margin-left:7px}.stepper{display:flex;align-items:center;gap:17px;background:#202631;border-radius:9px;padding:10px 13px;font-weight:700}.stepper button{background:none;border:0;color:#b5bdc8;font-size:18px;padding:0}.buybtn{width:100%;height:48px;border:1px solid #f4c329;border-radius:12px;background:linear-gradient(100deg,#ffcf38,#a8790b);color:#17130a;font-weight:900;font-size:16px;box-shadow:0 0 18px #ffca2533;cursor:pointer}.buybtn:active,.yellow:active{transform:scale(.985)}.hint{text-align:center;color:#727c8b;font-size:11px;margin:8px 0}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:70px;background:#171c24;border-top:1px solid #2a303b;display:grid;grid-template-columns:repeat(4,1fr);z-index:8;padding-bottom:env(safe-area-inset-bottom)}.nav button{border:0;background:none;color:#798391;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.nav button strong{font-size:19px;font-weight:500}.nav button.active{color:#f5ce4d}.page{display:none;padding:0 14px 24px}.page.active{display:block}.panel{background:linear-gradient(145deg,#202631,#171c24);border:1px solid #2b323e;border-radius:14px;padding:13px;margin-bottom:12px}.section-title{font-size:14px;font-weight:750;margin:3px 0 10px}.muted{color:var(--muted);font-size:11px}.filters{display:flex;gap:7px;overflow:auto;margin:12px 0 9px}.chip{white-space:nowrap;border:1px solid #343b48;background:#171c24;color:#9da6b2;border-radius:20px;padding:6px 12px;font-size:11px}.chip.active{border-color:#e6b92e;color:#ffcf42;background:#2b281d}.search{width:100%;border:1px solid #343b48;background:#11151c;color:#eee;border-radius:9px;padding:11px 12px;outline:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:#1b2029;border:1px solid #2b323d;border-radius:13px;overflow:hidden;min-width:0}.cardpic{height:190px;background:#0d1117;display:flex;align-items:center;justify-content:center;padding:9px}.cardpic img{height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}.cardinfo{padding:9px 10px 10px}.cardname{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{font-size:12px;color:#f0f2f5;margin-top:6px}.coin{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#159b7a;color:#fff;font-size:9px;font-weight:900;margin-right:4px}.gain{color:#25c99a;font-weight:700}.yellow{background:var(--gold);border:0;color:#17130a;border-radius:9px;padding:10px 12px;font-weight:800;font-size:12px}.sell{width:100%;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat{border-right:1px solid #343b48}.stat:last-child{border:0}.stat small{display:block;color:#929aa6;font-size:10px;margin-bottom:6px}.stat b{font-size:14px}.negative{color:#ff6868}.leader-tabs{display:flex;gap:6px;margin:12px 0}.leader-tabs button{flex:1;padding:10px 4px;border:1px solid #303744;background:#202631;color:#b4bdc8;border-radius:9px;font-size:11px}.leader-tabs button.active{color:#ffcf42;border-color:#b88e25}.notice{font-size:11px;color:#e6bb35;line-height:1.6;margin-top:10px}.result{position:fixed;inset:0;background:#05070bdc;z-index:20;display:none;overflow:auto;padding:32px 14px}.result.show{display:block}.resulthead{text-align:center;font-weight:800;margin:12px 0 18px}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.result .card{border-color:#725b20;box-shadow:0 0 15px #e9b92720}.resultactions{display:flex;gap:8px;margin-top:16px}.resultactions button{flex:1;padding:14px 6px;border-radius:10px;border:0;font-weight:800}.secondary{background:#e7e9ed;color:#1a1d23}.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#f5f6f8;color:#1a2229;border-radius:12px;padding:11px 15px;z-index:30;box-shadow:0 5px 20px #0005;font-size:12px;display:none;white-space:nowrap}.toast.show{display:block}.empty{text-align:center;padding:40px 10px;color:#8993a0;font-size:12px}.tiny{font-size:10px;color:#87909d}.allpacks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.packcard{background:#1d232d;border:1px solid #303744;border-radius:13px;padding:10px}.packcard img{width:100%;height:135px;object-fit:contain}.packcard b{font-size:13px}.packcard p{font-size:11px;color:#24c99a;margin:5px 0}.profilehead{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profilemetric{background:#202631;border-radius:10px;padding:12px}.profilemetric small{display:block;color:#9ba4b0;font-size:10px}.profilemetric b{display:block;margin-top:7px;font-size:16px}.timer{background:#302b1e;color:#e6c55c;border-radius:7px;padding:5px;text-align:center;font-size:10px;margin:6px 0}.loadmore{width:100%;padding:12px;background:#202631;border:1px solid #303744;color:#c8ced7;border-radius:10px;margin-top:12px}
+@media(max-width:380px){.packhero{height:245px}.cardpic{height:160px}.tools{gap:9px}.packtab{min-width:68px}}
+</style></head>
+<body><div class="app">
+<header class="top"><span class="back">‹</span><span id="title">抽卡</span><div class="tools"><span onclick="toggleLang()">简</span><span onclick="toggleTheme()">☼</span><span onclick="soundOn=!soundOn;toast(soundOn?'音效已开启':'音效已关闭');if(soundOn)sfx('tap')">◖))</span><span onclick="go('packs')">≡</span></div></header>
+
+<section id="page-draw" class="page active">
+ <div class="packtabs" id="packtabs"></div>
+ <div class="packhero"><img id="packimage" src="assets/silver_pack.jpg" alt="卡包"></div>
+ <div class="buybox">
+  <div class="walletline"><div class="balance"><span class="coin">T</span><span id="balance">1,000.00</span><span class="plus" onclick="toast('演示模式：充值未接入')">⊕</span></div><div class="stepper"><button onclick="changeQty(-1)">−</button><span id="qty">1</span><button onclick="changeQty(1)">＋</button></div></div>
+  <button class="buybtn" onclick="openPacks()">▶　立即开包 <span class="coin">T</span><span id="cost">280</span></button>
+  <div class="hint">抽卡结果为本地模拟 · 不涉及真实资产</div>
+ </div>
+</section>
+
+<section id="page-packs" class="page">
+ <div class="section-title">全部卡包</div><div class="allpacks" id="allpacks"></div>
+</section>
+
+<section id="page-rank" class="page">
+ <div class="panel"><div class="section-title">我的战绩 & 自主上榜 🇨🇳</div><div class="stats"><div class="stat"><small>可变现净盈利</small><b class="negative">-$5,340.80</b></div><div class="stat"><small>欧皇出金</small><b>340.7 抽出金</b></div><div class="stat"><small>全国鉴解锁</small><b>1251 / 1445</b></div></div><div style="display:flex;gap:7px;margin-top:13px"><input class="search" id="nickname" placeholder="输入上榜昵称 (2-16字)"><button class="yellow" onclick="submitRank()">提交战绩上榜</button></div><div class="notice">⌛ 今日全服上榜额度已用完，将于明日 08:00（GMT+8）恢复上榜（本地模拟数据与战绩不受影响）</div></div>
+ <div class="leader-tabs"><button class="active" onclick="rankTab(this,'欧皇榜')">👑 欧皇榜</button><button onclick="rankTab(this,'净盈利榜')">🪙 净盈利榜</button><button onclick="rankTab(this,'收集榜')">🏅 收集榜</button></div><div class="panel empty" id="rankempty">今日全服上榜额度已用完，暂不显示实时榜单</div>
+</section>
+
+<section id="page-market" class="page">
+ <div class="panel"><div class="section-title">宝可梦 RWA 完整图鉴与实时市场</div><div class="muted">共收录 1445 张日版 + 英文版 PSA/CGC 评级卡（演示目录）</div><div class="filters"><button class="chip active" onclick="setFilter(this,'全部')">全部</button><button class="chip" onclick="setFilter(this,'日版 JP')">日版 JP</button><button class="chip" onclick="setFilter(this,'英文 EN')">英文 EN</button><button class="chip" onclick="setFilter(this,'皮卡丘')">⚡ 皮卡丘</button></div><input class="search" id="marketsearch" placeholder="检索全部 1445+ 卡牌..." oninput="renderMarket()"></div>
+ <div class="grid" id="marketgrid"></div><button class="loadmore" onclick="toast('演示目录已展示当前可用卡牌')">加载更多</button>
+</section>
+
+<section id="page-me" class="page">
+ <div class="profilehead"><div class="profilemetric"><small>金库持仓估值</small><b><span class="coin">T</span>12,847.38 <span class="gain">+187%</span></b></div><div class="profilemetric"><small>综合净盈亏</small><b><span class="coin">T</span>4,800.00 <span class="gain">+161%</span></b></div><div class="profilemetric"><small>累计抽卡</small><b>762 包</b></div><div class="profilemetric"><small>持有卡牌</small><b id="ownedcount">12 张</b></div></div>
+ <div class="section-title" style="margin-top:16px">我的卡片</div><div class="grid" id="mygrid"></div><button class="yellow sell" onclick="sellAll()">一键卖出可售卡牌</button><div class="hint">本地模拟回购价 · 不代表真实市场报价</div>
+</section>
+
+<nav class="nav">
+ <button class="active" data-page="draw" onclick="go('draw')"><strong>♙</strong>抽卡</button>
+ <button data-page="rank" onclick="go('rank')"><strong>♜</strong>排行</button>
+ <button data-page="market" onclick="go('market')"><strong>▣</strong>市场</button>
+ <button data-page="me" onclick="go('me')"><strong>♙</strong>我的 <b class="tiny">762</b></button>
+</nav>
+</div>
+<div class="result" id="result"><div class="resulthead">✨ 本次多连抽结果汇总</div><div class="resultgrid" id="resultgrid"></div><div class="resultactions"><button class="secondary" onclick="closeResult()">稍后决定</button><button class="yellow" onclick="sellResults()">全部卖出</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const packs=[
+ {name:'Bronze',price:28,cost:28,grade:'青铜',img:'assets/silver_pack.jpg',max:260},
+ {name:'Silver',price:48,cost:48,grade:'白银',img:'assets/silver_pack.jpg',max:420},
+ {name:'Gold',price:88,cost:88,grade:'黄金',img:'assets/gold_pack.jpg',max:875},
+ {name:'Lucky',price:128,cost:128,grade:'幸运',img:'assets/gold_pack.jpg',max:1275.91},
+ {name:'Storm',price:184,cost:184,grade:'风暴',img:'assets/silver_pack.jpg',max:1800}
+];
+const cards=[
+ {id:4,name:'Charizard',img:'charizard',price:1275.91,gain:'+2020%',tag:'PSA 10',lang:'EN'},
+ {id:2,name:'Blastoise',img:'blastoise',price:480,gain:'+161%',tag:'PSA 10',lang:'EN'},
+ {id:13,name:'Poliwrath',img:'poliwrath',price:85.90,gain:'+12%',tag:'PSA 10',lang:'EN'},
+ {id:14,name:'Raichu',img:'raichu',price:85.76,gain:'+14%',tag:'PSA 10',lang:'EN'},
+ {id:16,name:'Zapdos',img:'zapdos',price:85.62,gain:'+10%',tag:'PSA 10',lang:'EN'},
+ {id:70,name:'Clefairy Doll',img:'clefairy',price:87.47,gain:'+8%',tag:'PSA 10',lang:'EN'},
+ {id:27,name:"Farfetch'd",img:'farfetchd',price:122.34,gain:'+22%',tag:'PSA 10',lang:'EN'},
+ {id:28,name:'Growlithe',img:'growlithe',price:118.98,gain:'+18%',tag:'PSA 10',lang:'EN'},
+ {id:218,name:'Rayquaza VMAX',img:'rayquaza',price:1525.67,gain:'+729%',tag:'PSA 10',lang:'JP'},
+ {id:186,name:'Giratina V',img:'giratina',price:1317.89,gain:'+616%',tag:'PSA 10',lang:'JP'},
+ {id:1,name:'Pikachu 1st Edition',img:'pikachu',price:2349.71,gain:'+1177%',tag:'PSA 10',lang:'JP'},
+ {id:20,name:'Gengar VMAX',img:'gengar',price:2667.51,gain:'+1350%',tag:'PSA 10',lang:'JP'}
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem('pokemon_gacha_demo_v2')||'{}')}catch(e){}
+let selected=Number.isInteger(saved.selected)?saved.selected:1,qty=Number.isInteger(saved.qty)?saved.qty:1,
+ balance=Number.isFinite(saved.balance)?saved.balance:1000,
+ inventory=Array.isArray(saved.inventory)?saved.inventory:[cards[2],cards[3],cards[8],cards[9]],
+ lastResults=[],filter='全部';
+function persist(){try{localStorage.setItem('pokemon_gacha_demo_v2',JSON.stringify({selected,qty,balance,inventory}))}catch(e){}}
+
+let audioCtx=null,soundOn=true;
+function sfx(kind='tap'){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let now=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(),seq=kind==='open'?[420,620,820]:kind==='reveal'?[660,880,1100]:[440];o.connect(g);g.connect(audioCtx.destination);o.type='triangle';seq.forEach((f,i)=>o.frequency.setValueAtTime(f,now+i*.09));g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.09,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+seq.length*.12);o.start(now);o.stop(now+seq.length*.13)}catch(e){}}
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function init(){
+ $('packtabs').innerHTML=packs.map((p,i)=>`<button class="packtab ${i===selected?'active':''}" onclick="selectPack(${i})"><b>${p.name}</b>$${p.price}</button>`).join('');
+ $('allpacks').innerHTML=packs.map((p,i)=>`<div class="packcard" onclick="selectPack(${i});go('draw')"><img src="${p.img}"><b>${p.name}</b><p>价值最高达 $${p.max.toLocaleString()}</p><span class="tiny"><span class="coin">T</span>${p.cost}　↪ 90%</span></div>`).join('');
+ updateDraw();renderMarket();renderMine();
+}
+function selectPack(i){sfx('tap');selected=i;persist();document.querySelectorAll('.packtab').forEach((x,j)=>x.classList.toggle('active',j===i));$('packimage').src=packs[i].img;updateDraw()}
+function updateDraw(){$('balance').textContent=money(balance);$('qty').textContent=qty;$('cost').textContent=(packs[selected].cost*qty).toLocaleString();persist()}
+function changeQty(d){sfx('tap');qty=Math.max(1,Math.min(10,qty+d));updateDraw()}
+function openPacks(){
+ sfx('open');let total=packs[selected].cost*qty;
+ if(balance<total){toast('余额不足（演示余额）');return}
+ balance-=total;updateDraw();
+ let pool=[...cards].sort(()=>Math.random()-.5);
+ lastResults=Array.from({length:qty},(_,i)=>({...pool[i%pool.length],uid:Date.now()+i}));
+ $('resultgrid').innerHTML=lastResults.map(c=>cardHTML(c,true)).join('');
+ $('result').classList.add('show');setTimeout(()=>sfx('reveal'),250);
+}
+function cardHTML(c,result=false){return `<article class="card"><div class="cardpic"><img src="assets/${c.img}.jpg" alt="${c.name}"></div><div class="cardinfo"><div class="cardname">#${c.id} ${c.name}</div><div class="price"><span class="coin">T</span>${money(c.price)} <span class="gain">${c.gain}</span></div>${result?`<button class="yellow sell" onclick="sellOne(${c.id})">卖出 T${money(c.price*.9)}</button>`:''}</div></article>`}
+function closeResult(){sfx('tap');inventory=[...lastResults,...inventory];$('result').classList.remove('show');persist();renderMine();toast('卡牌已加入我的收藏')}
+function sellResults(){sfx('tap');let total=lastResults.reduce((s,c)=>s+c.price*.9,0);balance+=total;$('result').classList.remove('show');updateDraw();toast('模拟卖出成功，收到 '+money(total)+' T')}
+function sellOne(id){sfx('tap');let c=lastResults.find(x=>x.id===id);if(!c)return;balance+=c.price*.9;lastResults=lastResults.filter(x=>x.id!==id);$('resultgrid').innerHTML=lastResults.map(c=>cardHTML(c,true)).join('');updateDraw();toast('模拟卖出成功')}
+function renderMarket(){let q=($('marketsearch')?.value||'').toLowerCase();let list=cards.filter(c=>(filter==='全部'||(filter==='日版 JP'?c.lang==='JP':filter==='英文 EN'?c.lang==='EN':c.name.toLowerCase().includes('pikachu')))&&(`${c.name} ${c.id}`.toLowerCase().includes(q)));$('marketgrid').innerHTML=list.map(c=>cardHTML(c)).join('')||'<div class="empty">没有找到匹配卡牌</div>'}
+function setFilter(el,f){filter=f;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderMarket()}
+function renderMine(){$('mygrid').innerHTML=inventory.map(c=>`<div>${cardHTML(c)}<div class="timer">72h 剩余 71h 50m · 90%</div><button class="yellow sell" onclick="sellInventory(${c.uid||c.id})">卖出 T${money(c.price*.9)}</button></div>`).join('');$('ownedcount').textContent=inventory.length+' 张'}
+function sellInventory(uid){sfx('tap');let i=inventory.findIndex(c=>(c.uid||c.id)===uid);if(i<0)return;let c=inventory.splice(i,1)[0];balance+=c.price*.9;updateDraw();renderMine();toast('模拟回购完成')}
+function sellAll(){sfx('tap');let total=inventory.reduce((s,c)=>s+c.price*.9,0);inventory=[];balance+=total;updateDraw();renderMine();toast('模拟卖出 '+money(total)+' T')}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let titles={draw:'抽卡',rank:'排行榜',market:'市场',me:'我的',packs:'全部卡包'};$('title').textContent=titles[page]||'抽卡'}
+function rankTab(el,name){document.querySelectorAll('.leader-tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');$('rankempty').textContent=name+'：演示数据未接入实时排行榜'}
+function submitRank(){let n=$('nickname').value.trim();if(n.length<2||n.length>16){toast('昵称需为 2–16 个字符');return}toast('演示模式：排行榜提交接口未接入')}
+function toggleLang(){toast('当前为简体中文界面')}
+function toggleTheme(){document.body.classList.toggle('light');toast('主题切换演示')}
+init();
+</script></body></html>
